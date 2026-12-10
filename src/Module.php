@@ -27,6 +27,31 @@ final class Module
     /**
      * @return string
      */
+    public static function outputRoot(): string
+    {
+        return self::basePath() . '/core/storage/evo-swagger';
+    }
+
+    /**
+     * @return string
+     */
+    public static function defaultOutput(): string
+    {
+        return self::outputRoot() . '/openapi.json';
+    }
+
+    /**
+     * @param string $path
+     * @return bool
+     */
+    public static function isAllowedOutput(string $path): bool
+    {
+        return str_starts_with(self::resolvePath($path), self::outputRoot() . '/');
+    }
+
+    /**
+     * @return string
+     */
     public static function publishedRoot(): string
     {
         return self::basePath() . '/assets/modules/ApiDocs';
@@ -124,7 +149,7 @@ final class Module
         $output = $config['output'] ?? null;
         $output = is_string($output) && trim($output) !== ''
             ? self::resolvePath(trim($output))
-            : self::publishedRoot() . '/docs/openapi.json';
+            : self::defaultOutput();
 
         return [
             'openapi' => (string) ($config['openapi'] ?? '3.0.0'),

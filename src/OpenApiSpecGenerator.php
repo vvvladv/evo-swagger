@@ -74,7 +74,7 @@ final readonly class OpenApiSpecGenerator
      */
     public function defaultOutputPath(): string
     {
-        return (string) ($this->config['output'] ?? Module::publishedRoot() . '/docs/openapi.json');
+        return (string) ($this->config['output'] ?? Module::defaultOutput());
     }
 
     /**
