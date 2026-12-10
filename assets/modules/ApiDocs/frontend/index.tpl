@@ -166,7 +166,7 @@ include MODX_MANAGER_PATH . 'includes/header.inc.php';
                     <label for="apidocsOutput">Файл спецификации</label>
                     <input type="text" id="apidocsOutput" name="output" spellcheck="false"
                            value="<?= $e($formOutput) ?>"
-                           placeholder="assets/modules/ApiDocs/docs/openapi.json">
+                           placeholder="core/storage/evo-swagger/openapi.json">
                     <p class="api-docs-hint">
                         Куда пишет кнопка «Сгенерировать». Пусто — путь по умолчанию.
                         Расширение <code>.yaml</code> или <code>.yml</code> переключает формат.

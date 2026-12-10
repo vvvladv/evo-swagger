@@ -85,7 +85,7 @@ return [
         'core/vendor/acme/package/src/Api',
         'core/custom/OpenApi/stubs',
     ],
-    'output' => 'assets/modules/ApiDocs/docs/openapi.json',
+    'output' => 'core/storage/evo-swagger/openapi.json',
     'module_name' => 'API документация',
 ];
 ```
@@ -94,7 +94,7 @@ return [
 |------|-------|
 | `openapi` | `3.0.0` или `3.1.0` |
 | `controllers_path` | Каталоги с `#[OA\*]`. Список; строка тоже принимается — формат прежних конфигов |
-| `output` | Файл спецификации. `null` → `assets/modules/ApiDocs/docs/openapi.json`. Расширение задаёт формат: `.json`, `.yaml`, `.yml` |
+| `output` | Файл спецификации. `null` → `core/storage/evo-swagger/openapi.json`. Модуль пишет только внутрь `core/storage/evo-swagger`: файл в `assets/` отдавал бы веб-сервер всем. Расширение задаёт формат: `.json`, `.yaml`, `.yml` |
 | `module_name` | Подпись модуля в меню менеджера |
 
 **Пути.** Относительные считаются от `MODX_BASE_PATH`, абсолютные берутся как есть. Храните относительные — конфиг переживёт переезд проекта.

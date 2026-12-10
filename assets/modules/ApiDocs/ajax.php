@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use EvolutionCMS\EvoSwagger\ConfigStore;
+use EvolutionCMS\EvoSwagger\Module;
 use EvolutionCMS\EvoSwagger\OpenApiSpecGenerator;
 
 if (!defined('MODX_API_MODE')) {
@@ -67,7 +68,15 @@ if (!$modx->hasPermission('exec_module')) {
     $respond(false, 'Недостаточно прав для запуска модуля.', [], 403);
 }
 
-$mode = isset($_REQUEST['mode']) && is_scalar($_REQUEST['mode']) ? (string) $_REQUEST['mode'] : '';
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    $respond(false, 'Только POST.', [], 405);
+}
+
+if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'XMLHttpRequest') {
+    $respond(false, 'Запрос без X-Requested-With отклонён.', [], 403);
+}
+
+$mode = isset($_GET['mode']) && is_scalar($_GET['mode']) ? (string) $_GET['mode'] : '';
 if (!in_array($mode, ['generate', 'save'], true)) {
     $respond(false, 'Неизвестный режим: ' . ($mode === '' ? '(пусто)' : $mode), [], 400);
 }
@@ -104,6 +113,9 @@ if (!class_exists(OpenApiSpecGenerator::class)) {
 try {
     $generator = OpenApiSpecGenerator::make();
     $output = $generator->defaultOutputPath();
+    if (!Module::isAllowedOutput($output)) {
+        $respond(false, 'Файл спецификации должен лежать в ' . Module::relativizePath(Module::outputRoot()) . ': ' . $output, [], 403);
+    }
     $openapi = $generator->generate();
 } catch (Throwable $e) {
     $respond(false, $e->getMessage(), [], 200);

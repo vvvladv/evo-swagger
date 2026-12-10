@@ -60,6 +60,12 @@ final class ConfigStore
             if (!preg_match('/\.(json|ya?ml)$/i', $output)) {
                 throw new RuntimeException('Файл спецификации должен иметь расширение .json, .yaml или .yml.');
             }
+
+            if (!Module::isAllowedOutput($output)) {
+                throw new RuntimeException(
+                    'Файл спецификации должен лежать в ' . Module::relativizePath(Module::outputRoot()) . '.'
+                );
+            }
         }
 
         $stored = [
